@@ -49,6 +49,35 @@
         .form-step.active {
             display: block;
         }
+        .photo-upload {
+            border: 2px dashed #d1d5db;
+            transition: all 0.2s ease;
+        }
+        .photo-upload:hover {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .photo-preview {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .photo-slot {
+            width: 80px;
+            height: 80px;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .photo-slot:hover {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
@@ -169,6 +198,23 @@
                 <p class="text-xs text-gray-500 text-center">
                     Warning: This app promotes radical honesty. Side effects may include genuine connections.
                 </p>
+            </div>
+        </div>
+
+        <!-- My Profile Screen -->
+        <div id="my-profile-screen" class="hidden min-h-screen bg-white">
+            <div class="px-4 py-4">
+                <div class="flex items-center mb-6">
+                    <button onclick="showSwipeScreen()" class="mr-3 p-2 text-gray-600">←</button>
+                    <h1 class="text-xl font-bold text-gray-900">My Profile</h1>
+                    <div class="ml-auto">
+                        <button onclick="editProfile()" class="text-red-600 text-sm">Edit</button>
+                    </div>
+                </div>
+                
+                <div id="user-profile-content">
+                    <!-- User profile will be dynamically loaded here -->
+                </div>
             </div>
         </div>
 
@@ -413,7 +459,7 @@
             </div>
         </div>
 
-        <!-- Profile Form Screen (Fixed) -->
+        <!-- Profile Form Screen (Enhanced with Photos) -->
         <div id="form-screen" class="hidden min-h-screen bg-gradient-to-br from-red-50 to-pink-50">
             <div class="px-4 py-4">
                 <div class="mb-6">
@@ -421,23 +467,36 @@
                         <h1 class="text-2xl font-bold text-gray-900">Create Profile</h1>
                         <div class="flex items-center text-sm text-gray-500">
                             <span class="mr-1">⚠</span>
-                            <span id="step-indicator">1/5</span>
+                            <span id="step-indicator">1/6</span>
                         </div>
                     </div>
                     <div class="w-full bg-gray-200 rounded-full h-2">
-                        <div id="progress-bar" class="bg-red-600 h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+                        <div id="progress-bar" class="bg-red-600 h-2 rounded-full transition-all duration-300" style="width: 16.67%"></div>
                     </div>
                 </div>
 
                 <div class="bg-white rounded-lg border border-red-200 mb-6 shadow-sm">
                     <div class="p-4 border-b border-red-100">
-                        <h2 id="step-title" class="text-lg font-bold text-red-700">Basic Info</h2>
-                        <p id="step-description" class="text-gray-600 mt-1">Be brutally honest. Your future matches will thank you for it.</p>
+                        <h2 id="step-title" class="text-lg font-bold text-red-700">Photos</h2>
+                        <p id="step-description" class="text-gray-600 mt-1">Add photos that show the real you - no filters needed!</p>
                     </div>
                     <div class="p-4">
                         <div id="form-content">
-                            <!-- Step 1: Basic Info -->
+                            <!-- Step 1: Photos -->
                             <div id="step-1" class="form-step active space-y-4">
+                                <div>
+                                    <label class="block text-base font-medium mb-3">Add Your Photos (1-6 photos)</label>
+                                    <div class="grid grid-cols-3 gap-3 mb-4" id="photo-grid">
+                                        <!-- Photo slots will be dynamically generated -->
+                                    </div>
+                                    <div class="bg-blue-50 p-3 rounded-lg">
+                                        <p class="text-sm text-blue-700">💡 <strong>Pro tip:</strong> Include at least one clear face photo and one full-body photo. Authenticity beats perfection!</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Basic Info -->
+                            <div id="step-2" class="form-step space-y-4">
                                 <div>
                                     <label class="block text-base font-medium mb-2">What's your name?</label>
                                     <input type="text" id="name" placeholder="Enter your name" class="w-full p-3 border border-gray-300 rounded-lg text-base">
@@ -452,8 +511,8 @@
                                 </div>
                             </div>
 
-                            <!-- Step 2: Social Media -->
-                            <div id="step-2" class="form-step space-y-4">
+                            <!-- Step 3: Social Media -->
+                            <div id="step-3" class="form-step space-y-4">
                                 <div>
                                     <label class="block text-base font-medium mb-2">Facebook Profile</label>
                                     <input type="text" id="facebook" placeholder="facebook.com/yourname" class="w-full p-3 border border-gray-300 rounded-lg text-base">
@@ -471,8 +530,8 @@
                                 </div>
                             </div>
 
-                            <!-- Step 3: Habits -->
-                            <div id="step-3" class="form-step space-y-4">
+                            <!-- Step 4: Habits -->
+                            <div id="step-4" class="form-step space-y-4">
                                 <div>
                                     <label class="block text-base font-medium mb-3">How would you describe your cleanliness?</label>
                                     <div class="space-y-2">
@@ -518,8 +577,8 @@
                                 </div>
                             </div>
 
-                            <!-- Step 4: Communication -->
-                            <div id="step-4" class="form-step space-y-4">
+                            <!-- Step 5: Communication -->
+                            <div id="step-5" class="form-step space-y-4">
                                 <div>
                                     <label class="block text-base font-medium mb-3">How do you communicate?</label>
                                     <div class="space-y-2">
@@ -565,8 +624,8 @@
                                 </div>
                             </div>
 
-                            <!-- Step 5: Final Details -->
-                            <div id="step-5" class="form-step space-y-4">
+                            <!-- Step 6: Final Details -->
+                            <div id="step-6" class="form-step space-y-4">
                                 <div>
                                     <label class="block text-base font-medium mb-2">What's your most embarrassing habit?</label>
                                     <textarea id="embarrassing-habit" placeholder="Something embarrassing but harmless about you..." class="w-full p-3 border border-gray-300 rounded-lg text-sm" rows="3"></textarea>
@@ -646,7 +705,7 @@
                 <span>💬</span>
                 <span class="text-xs">Matches</span>
             </button>
-            <button onclick="showProfile()" class="flex flex-col items-center space-y-1 py-2 px-4 text-gray-600">
+            <button onclick="showMyProfile()" class="flex flex-col items-center space-y-1 py-2 px-4 text-gray-600">
                 <span>👤</span>
                 <span class="text-xs">Profile</span>
             </button>
@@ -656,6 +715,9 @@
             </button>
         </div>
     </div>
+
+    <!-- Hidden file input for photo uploads -->
+    <input type="file" id="photo-input" accept="image/*" capture="environment" multiple style="display: none;">
 
     <script>
         // Sample member profiles
@@ -789,31 +851,73 @@
 
         let currentProfileIndex = 0;
         let currentStep = 1;
-        let formData = {};
+        let userFormData = {};
+        let userPhotos = [];
 
         // Form step data
         const stepData = {
             1: {
+                title: "Photos",
+                description: "Add photos that show the real you - no filters needed!"
+            },
+            2: {
                 title: "Basic Info",
                 description: "Be brutally honest. Your future matches will thank you for it."
             },
-            2: {
+            3: {
                 title: "Social Media",
                 description: "Link your profiles for verification and trust building."
             },
-            3: {
+            4: {
                 title: "Your Worst Habits",
                 description: "Time to get real about your daily life and routines."
             },
-            4: {
+            5: {
                 title: "Communication & Relationships",
                 description: "How do you really behave in relationships?"
             },
-            5: {
+            6: {
                 title: "Final Confessions",
                 description: "The most honest part - your embarrassing truths and deal breakers."
             }
         };
+
+        function initializePhotoGrid() {
+            const photoGrid = document.getElementById('photo-grid');
+            photoGrid.innerHTML = '';
+            
+            for (let i = 0; i < 6; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'photo-slot';
+                slot.onclick = () => selectPhoto(i);
+                
+                if (userPhotos[i]) {
+                    slot.innerHTML = `<img src="${userPhotos[i]}" class="photo-preview" alt="Photo ${i + 1}">`;
+                } else {
+                    slot.innerHTML = `<div class="text-gray-400 text-2xl">📷</div>`;
+                }
+                
+                photoGrid.appendChild(slot);
+            }
+        }
+
+        function selectPhoto(index) {
+            const input = document.getElementById('photo-input');
+            input.onchange = (e) => handlePhotoUpload(e, index);
+            input.click();
+        }
+
+        function handlePhotoUpload(event, index) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    userPhotos[index] = e.target.result;
+                    initializePhotoGrid();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
 
         function updateFormStep() {
             // Hide all steps
@@ -825,9 +929,9 @@
             document.getElementById(`step-${currentStep}`).classList.add('active');
             
             // Update progress
-            const progress = (currentStep / 5) * 100;
+            const progress = (currentStep / 6) * 100;
             document.getElementById('progress-bar').style.width = progress + '%';
-            document.getElementById('step-indicator').textContent = `${currentStep}/5`;
+            document.getElementById('step-indicator').textContent = `${currentStep}/6`;
             
             // Update title and description
             document.getElementById('step-title').textContent = stepData[currentStep].title;
@@ -849,23 +953,261 @@
                 nextBtn.classList.add('flex-1');
             }
             
-            if (currentStep === 5) {
+            if (currentStep === 6) {
                 nextText.textContent = 'Complete Profile';
                 nextArrow.style.display = 'none';
             } else {
                 nextText.textContent = 'Next';
                 nextArrow.style.display = 'inline';
             }
+
+            // Initialize photo grid on first step
+            if (currentStep === 1) {
+                initializePhotoGrid();
+            }
+        }
+
+        function collectFormData() {
+            userFormData = {
+                photos: userPhotos.filter(photo => photo), // Remove empty slots
+                name: document.getElementById('name')?.value || '',
+                age: document.getElementById('age')?.value || '',
+                location: document.getElementById('location')?.value || '',
+                facebook: document.getElementById('facebook')?.value || '',
+                instagram: document.getElementById('instagram')?.value || '',
+                tiktok: document.getElementById('tiktok')?.value || '',
+                cleanliness: document.querySelector('input[name="cleanliness"]:checked')?.value || '',
+                cleanlinessCustom: document.getElementById('cleanliness-custom')?.value || '',
+                morning: document.querySelector('input[name="morning"]:checked')?.value || '',
+                morningCustom: document.getElementById('morning-custom')?.value || '',
+                communication: document.querySelector('input[name="communication"]:checked')?.value || '',
+                communicationCustom: document.getElementById('communication-custom')?.value || '',
+                relationshipFlaw: document.querySelector('input[name="relationship-flaw"]:checked')?.value || '',
+                relationshipCustom: document.getElementById('relationship-custom')?.value || '',
+                embarrassingHabit: document.getElementById('embarrassing-habit')?.value || '',
+                dealBreaker: document.getElementById('deal-breaker')?.value || '',
+                unpopularOpinion: document.getElementById('unpopular-opinion')?.value || ''
+            };
+        }
+
+        function calculateRedFlags() {
+            let flags = 0;
+            
+            // Count based on selected options and custom responses
+            if (userFormData.cleanliness === 'certified-slob' || userFormData.cleanlinessCustom.toLowerCase().includes('mess')) flags++;
+            if (userFormData.morning === 'snooze-master' || userFormData.morningCustom.toLowerCase().includes('late')) flags++;
+            if (userFormData.communication === 'terrible-replier' || userFormData.communicationCustom.toLowerCase().includes('bad')) flags++;
+            if (userFormData.relationshipFlaw === 'jealous' || userFormData.relationshipCustom.toLowerCase().includes('jealous')) flags++;
+            if (userFormData.embarrassingHabit.length > 0) flags++;
+            if (userFormData.dealBreaker.length > 0) flags++;
+            if (userFormData.unpopularOpinion.length > 0) flags++;
+            
+            return Math.max(flags, 3); // Minimum 3 flags for demo
+        }
+
+        function generateUserProfile() {
+            const redFlags = calculateRedFlags();
+            
+            return {
+                name: userFormData.name || 'You',
+                age: userFormData.age || '25',
+                location: userFormData.location || 'Your City',
+                redFlags: redFlags,
+                photos: userFormData.photos,
+                socialMedia: {
+                    facebook: userFormData.facebook,
+                    instagram: userFormData.instagram,
+                    tiktok: userFormData.tiktok
+                },
+                quickFlags: [
+                    userFormData.cleanlinessCustom || getCleanlinessText(userFormData.cleanliness),
+                    userFormData.morningCustom || getMorningText(userFormData.morning),
+                    userFormData.communicationCustom || getCommunicationText(userFormData.communication)
+                ].filter(flag => flag),
+                details: {
+                    communication: userFormData.communicationCustom || getCommunicationText(userFormData.communication),
+                    relationship: userFormData.relationshipCustom || getRelationshipText(userFormData.relationshipFlaw),
+                    dealBreakers: userFormData.dealBreaker,
+                    unpopularOpinion: userFormData.unpopularOpinion,
+                    embarrassing: userFormData.embarrassingHabit
+                }
+            };
+        }
+
+        function getCleanlinessText(value) {
+            const texts = {
+                'neat-freak': "I'm a neat freak. Everything has its place.",
+                'generally-tidy': "Generally tidy but can let things slide when busy.",
+                'certified-slob': "I'm a certified slob. Creative chaos is my motto."
+            };
+            return texts[value] || '';
+        }
+
+        function getMorningText(value) {
+            const texts = {
+                'snooze-master': "I hit snooze 5+ times and I'm always running late.",
+                'grumpy-monster': "I'm a grumpy monster before my first coffee.",
+                'morning-person': "I'm excessively cheerful and sing in the shower at 6 AM."
+            };
+            return texts[value] || '';
+        }
+
+        function getCommunicationText(value) {
+            const texts = {
+                'texter': "I'm a texter who prefers quick messages all day.",
+                'caller': "I'm a caller who enjoys long phone conversations.",
+                'terrible-replier': "I'm terrible at replying and might leave you on read for days."
+            };
+            return texts[value] || '';
+        }
+
+        function getRelationshipText(value) {
+            const texts = {
+                'jealous': "I'm jealous and possessive.",
+                'emotionally-distant': "I'm emotionally distant and have trouble opening up.",
+                'clingy': "I'm clingy and needy."
+            };
+            return texts[value] || '';
+        }
+
+        function displayUserProfile() {
+            const profile = generateUserProfile();
+            const content = document.getElementById('user-profile-content');
+            
+            content.innerHTML = `
+                <!-- Photo Section -->
+                <div class="relative h-96 bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg mb-4">
+                    ${profile.photos.length > 0 ? 
+                        `<img src="${profile.photos[0]}" class="w-full h-full object-cover rounded-lg" alt="Profile photo">` :
+                        `<div class="absolute inset-0 flex items-center justify-center text-8xl text-white">👤</div>`
+                    }
+                    
+                    <!-- Red Flag Badge -->
+                    <div class="absolute top-4 right-4">
+                        <div class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            ${profile.redFlags} 🚩
+                        </div>
+                    </div>
+
+                    <!-- Photo Count -->
+                    ${profile.photos.length > 1 ? 
+                        `<div class="absolute bottom-4 right-4">
+                            <div class="bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
+                                1/${profile.photos.length}
+                            </div>
+                        </div>` : ''
+                    }
+                </div>
+
+                <!-- Profile Info -->
+                <div class="bg-white rounded-lg border border-gray-200 p-4 mb-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900">${profile.name}, ${profile.age}</h2>
+                            <p class="text-gray-600">📍 ${profile.location}</p>
+                        </div>
+                    </div>
+
+                    <!-- Red Flag Score -->
+                    <div class="bg-red-50 p-3 rounded-lg mb-4">
+                        <h3 class="font-semibold text-red-800 mb-2">🚩 Your Honesty Score: ${profile.redFlags}/10</h3>
+                        <div class="w-full bg-red-200 rounded-full h-2">
+                            <div class="red-flag-meter h-2 rounded-full" style="width: ${(profile.redFlags / 10) * 100}%"></div>
+                        </div>
+                        <p class="text-sm text-red-700 mt-2">You're ${profile.redFlags >= 7 ? 'brutally honest' : profile.redFlags >= 5 ? 'refreshingly honest' : 'moderately honest'} - perfect for finding genuine connections!</p>
+                    </div>
+
+                    <!-- Quick Red Flags -->
+                    <div class="bg-yellow-50 p-3 rounded-lg mb-4">
+                        <h4 class="font-medium text-yellow-800 mb-2">⚠️ Your Red Flags:</h4>
+                        <div class="space-y-1 text-sm text-yellow-700">
+                            ${profile.quickFlags.map(flag => `<p>• "${flag}"</p>`).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    ${Object.values(profile.socialMedia).some(sm => sm) ? `
+                        <div class="bg-blue-50 p-3 rounded-lg mb-4">
+                            <h4 class="font-medium text-blue-800 mb-2">🔗 Social Verification:</h4>
+                            <div class="space-y-1 text-sm text-blue-700">
+                                ${profile.socialMedia.facebook ? `<p>📘 Facebook: ${profile.socialMedia.facebook}</p>` : ''}
+                                ${profile.socialMedia.instagram ? `<p>📷 Instagram: ${profile.socialMedia.instagram}</p>` : ''}
+                                ${profile.socialMedia.tiktok ? `<p>🎵 TikTok: ${profile.socialMedia.tiktok}</p>` : ''}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <!-- Detailed Info -->
+                    <div class="space-y-3">
+                        ${profile.details.communication ? `
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-1">Communication Style</h4>
+                                <p class="text-sm text-gray-600">"${profile.details.communication}"</p>
+                            </div>
+                        ` : ''}
+
+                        ${profile.details.relationship ? `
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-1">Relationship Pattern</h4>
+                                <p class="text-sm text-gray-600">"${profile.details.relationship}"</p>
+                            </div>
+                        ` : ''}
+
+                        ${profile.details.dealBreakers ? `
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-1">Deal Breakers</h4>
+                                <p class="text-sm text-gray-600">"${profile.details.dealBreakers}"</p>
+                            </div>
+                        ` : ''}
+
+                        ${profile.details.unpopularOpinion ? `
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-1">Unpopular Opinion</h4>
+                                <p class="text-sm text-gray-600">"${profile.details.unpopularOpinion}"</p>
+                            </div>
+                        ` : ''}
+
+                        ${profile.details.embarrassing ? `
+                            <div>
+                                <h4 class="font-medium text-gray-800 mb-1">Embarrassing Truth</h4>
+                                <p class="text-sm text-gray-600">"${profile.details.embarrassing}"</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-3">
+                    <button onclick="editProfile()" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold">
+                        Edit Profile
+                    </button>
+                    <button onclick="showSwipeScreen()" class="w-full bg-gray-600 text-white py-3 rounded-lg font-semibold">
+                        Start Discovering Matches
+                    </button>
+                </div>
+
+                <!-- Profile Tips -->
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mt-4">
+                    <h3 class="font-semibold text-green-800 mb-2">💡 Profile Tips</h3>
+                    <div class="text-sm text-green-700 space-y-1">
+                        <p>• Your honesty score helps match you with compatible people</p>
+                        <p>• Add more photos to increase your match potential</p>
+                        <p>• Update your profile anytime to reflect changes</p>
+                        <p>• The more honest you are, the better your matches will be</p>
+                    </div>
+                </div>
+            `;
         }
 
         function nextStep() {
-            if (currentStep < 5) {
+            if (currentStep < 6) {
                 currentStep++;
                 updateFormStep();
             } else {
                 // Complete profile
-                alert('🎉 Profile Complete!\n\nYour brutally honest profile is ready! In the real app, this would:\n• Calculate your red flag score\n• Start showing you matches\n• Send you to the discovery screen\n• Begin finding your "least worst" match');
-                showSwipeScreen();
+                collectFormData();
+                alert('🎉 Profile Complete!\n\nYour brutally honest profile is ready! You can now view it in the Profile tab and start discovering matches.');
+                showMyProfile();
             }
         }
 
@@ -876,6 +1218,23 @@
             } else {
                 showHome();
             }
+        }
+
+        function editProfile() {
+            showProfileForm();
+        }
+
+        function showMyProfile() {
+            if (Object.keys(userFormData).length === 0) {
+                alert('👤 No profile yet!\n\nCreate your profile first by clicking "Start Your Worst Profile" on the home screen.');
+                showHome();
+                return;
+            }
+            
+            document.querySelectorAll('[id$="-screen"]').forEach(screen => screen.classList.add('hidden'));
+            document.getElementById('my-profile-screen').classList.remove('hidden');
+            document.getElementById('bottom-nav').classList.remove('hidden');
+            displayUserProfile();
         }
 
         function loadProfile(index) {
@@ -1107,7 +1466,7 @@
         }
 
         function showProfile() {
-            alert('👤 Your profile is ready!\n\nIn the real app, you could:\n• Edit your responses anytime\n• Add more photos\n• Update social media links\n• Adjust communication preferences\n• View your red flag score');
+            showMyProfile();
         }
 
         // Initialize app
