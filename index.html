@@ -43,6 +43,12 @@
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+        }
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
@@ -232,7 +238,7 @@
                         </div>
                         
                         <div class="bg-white border border-gray-200 rounded-lg p-4">
-                            <h3 class="font-semibent text-gray-900 mb-2">Sections 6-12: Additional Areas</h3>
+                            <h3 class="font-semibold text-gray-900 mb-2">Sections 6-12: Additional Areas</h3>
                             <p class="text-sm text-gray-600 mb-3">Complete personality & compatibility assessment</p>
                             <div class="text-sm text-gray-700 space-y-1">
                                 <p>• Personal space & boundaries</p>
@@ -407,7 +413,7 @@
             </div>
         </div>
 
-        <!-- Profile Form Screen (Enhanced) -->
+        <!-- Profile Form Screen (Fixed) -->
         <div id="form-screen" class="hidden min-h-screen bg-gradient-to-br from-red-50 to-pink-50">
             <div class="px-4 py-4">
                 <div class="mb-6">
@@ -426,13 +432,12 @@
                 <div class="bg-white rounded-lg border border-red-200 mb-6 shadow-sm">
                     <div class="p-4 border-b border-red-100">
                         <h2 id="step-title" class="text-lg font-bold text-red-700">Basic Info</h2>
-                        <p class="text-gray-600 mt-1">Be brutally honest. Your future matches will thank you for it.</p>
+                        <p id="step-description" class="text-gray-600 mt-1">Be brutally honest. Your future matches will thank you for it.</p>
                     </div>
                     <div class="p-4">
                         <div id="form-content">
-                            <!-- Form steps remain the same as previous version -->
                             <!-- Step 1: Basic Info -->
-                            <div id="step-1" class="space-y-4">
+                            <div id="step-1" class="form-step active space-y-4">
                                 <div>
                                     <label class="block text-base font-medium mb-2">What's your name?</label>
                                     <input type="text" id="name" placeholder="Enter your name" class="w-full p-3 border border-gray-300 rounded-lg text-base">
@@ -447,7 +452,141 @@
                                 </div>
                             </div>
 
-                            <!-- Additional steps would be here - keeping same structure as enhanced version -->
+                            <!-- Step 2: Social Media -->
+                            <div id="step-2" class="form-step space-y-4">
+                                <div>
+                                    <label class="block text-base font-medium mb-2">Facebook Profile</label>
+                                    <input type="text" id="facebook" placeholder="facebook.com/yourname" class="w-full p-3 border border-gray-300 rounded-lg text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-base font-medium mb-2">Instagram Handle</label>
+                                    <input type="text" id="instagram" placeholder="@yourusername" class="w-full p-3 border border-gray-300 rounded-lg text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-base font-medium mb-2">TikTok Handle</label>
+                                    <input type="text" id="tiktok" placeholder="@yourusername" class="w-full p-3 border border-gray-300 rounded-lg text-base">
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p class="text-sm text-blue-700">💡 Social media helps verify your identity and builds trust with potential matches.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Habits -->
+                            <div id="step-3" class="form-step space-y-4">
+                                <div>
+                                    <label class="block text-base font-medium mb-3">How would you describe your cleanliness?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="cleanliness" value="neat-freak" class="mr-2">
+                                            <span class="text-sm">I'm a neat freak. Everything has its place.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="cleanliness" value="generally-tidy" class="mr-2">
+                                            <span class="text-sm">Generally tidy but can let things slide when busy.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="cleanliness" value="certified-slob" class="mr-2">
+                                            <span class="text-sm">I'm a certified slob. Creative chaos is my motto.</span>
+                                        </label>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label class="block text-sm font-medium mb-2">Or describe it your way:</label>
+                                        <textarea id="cleanliness-custom" placeholder="Tell us about your real living habits..." class="custom-input w-full p-3 rounded-lg text-sm" rows="2"></textarea>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-base font-medium mb-3">What's your morning routine like?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="morning" value="snooze-master" class="mr-2">
+                                            <span class="text-sm">I hit snooze 5+ times and I'm always running late.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="morning" value="grumpy-monster" class="mr-2">
+                                            <span class="text-sm">I'm a grumpy monster before my first coffee.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="morning" value="morning-person" class="mr-2">
+                                            <span class="text-sm">I'm excessively cheerful and sing in the shower at 6 AM.</span>
+                                        </label>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label class="block text-sm font-medium mb-2">Or describe your morning reality:</label>
+                                        <textarea id="morning-custom" placeholder="What are you really like in the morning?" class="custom-input w-full p-3 rounded-lg text-sm" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Communication -->
+                            <div id="step-4" class="form-step space-y-4">
+                                <div>
+                                    <label class="block text-base font-medium mb-3">How do you communicate?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="communication" value="texter" class="mr-2">
+                                            <span class="text-sm">I'm a texter who prefers quick messages all day.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="communication" value="caller" class="mr-2">
+                                            <span class="text-sm">I'm a caller who enjoys long phone conversations.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="communication" value="terrible-replier" class="mr-2">
+                                            <span class="text-sm">I'm terrible at replying and might leave you on read for days.</span>
+                                        </label>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label class="block text-sm font-medium mb-2">Describe your communication style:</label>
+                                        <textarea id="communication-custom" placeholder="How do you really communicate with people?" class="custom-input w-full p-3 rounded-lg text-sm" rows="2"></textarea>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-base font-medium mb-3">What's your biggest relationship flaw?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="relationship-flaw" value="jealous" class="mr-2">
+                                            <span class="text-sm">I'm jealous and possessive.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="relationship-flaw" value="emotionally-distant" class="mr-2">
+                                            <span class="text-sm">I'm emotionally distant and have trouble opening up.</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="relationship-flaw" value="clingy" class="mr-2">
+                                            <span class="text-sm">I'm clingy and needy.</span>
+                                        </label>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label class="block text-sm font-medium mb-2">Be honest about your relationship patterns:</label>
+                                        <textarea id="relationship-custom" placeholder="What would your ex say about you?" class="custom-input w-full p-3 rounded-lg text-sm" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 5: Final Details -->
+                            <div id="step-5" class="form-step space-y-4">
+                                <div>
+                                    <label class="block text-base font-medium mb-2">What's your most embarrassing habit?</label>
+                                    <textarea id="embarrassing-habit" placeholder="Something embarrassing but harmless about you..." class="w-full p-3 border border-gray-300 rounded-lg text-sm" rows="3"></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block text-base font-medium mb-2">What's an absolute deal breaker for you?</label>
+                                    <textarea id="deal-breaker" placeholder="What would make you immediately end a relationship?" class="w-full p-3 border border-gray-300 rounded-lg text-sm" rows="2"></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block text-base font-medium mb-2">What's your most unpopular opinion?</label>
+                                    <textarea id="unpopular-opinion" placeholder="A controversial opinion you hold..." class="w-full p-3 border border-gray-300 rounded-lg text-sm" rows="2"></textarea>
+                                </div>
+
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <h3 class="font-semibold text-green-800 mb-2">🎉 Almost Done!</h3>
+                                    <p class="text-sm text-green-700">You're creating an honest profile that will help you find genuine connections. Your radical honesty is refreshing!</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -455,11 +594,11 @@
                 <!-- Fixed Bottom Buttons -->
                 <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4">
                     <div class="flex space-x-3 max-w-sm mx-auto">
-                        <button onclick="previousStep()" class="flex-1 flex items-center justify-center py-3 border border-gray-300 rounded-lg">
-                            ← <span id="back-text" class="ml-2">Back</span>
+                        <button onclick="previousStep()" id="back-btn" class="flex-1 flex items-center justify-center py-3 border border-gray-300 rounded-lg">
+                            ← <span class="ml-2">Back</span>
                         </button>
                         
-                        <button onclick="nextStep()" class="flex-1 bg-red-600 hover:bg-red-700 text-white flex items-center justify-center py-3 rounded-lg">
+                        <button onclick="nextStep()" id="next-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white flex items-center justify-center py-3 rounded-lg">
                             <span id="next-text">Next</span> <span id="next-arrow" class="ml-2">→</span>
                         </button>
                     </div>
@@ -651,7 +790,93 @@
         let currentProfileIndex = 0;
         let currentStep = 1;
         let formData = {};
-        let selectedOptions = {};
+
+        // Form step data
+        const stepData = {
+            1: {
+                title: "Basic Info",
+                description: "Be brutally honest. Your future matches will thank you for it."
+            },
+            2: {
+                title: "Social Media",
+                description: "Link your profiles for verification and trust building."
+            },
+            3: {
+                title: "Your Worst Habits",
+                description: "Time to get real about your daily life and routines."
+            },
+            4: {
+                title: "Communication & Relationships",
+                description: "How do you really behave in relationships?"
+            },
+            5: {
+                title: "Final Confessions",
+                description: "The most honest part - your embarrassing truths and deal breakers."
+            }
+        };
+
+        function updateFormStep() {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show current step
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            
+            // Update progress
+            const progress = (currentStep / 5) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('step-indicator').textContent = `${currentStep}/5`;
+            
+            // Update title and description
+            document.getElementById('step-title').textContent = stepData[currentStep].title;
+            document.getElementById('step-description').textContent = stepData[currentStep].description;
+            
+            // Update buttons
+            const backBtn = document.getElementById('back-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            const nextArrow = document.getElementById('next-arrow');
+            
+            if (currentStep === 1) {
+                backBtn.style.display = 'none';
+                nextBtn.classList.remove('flex-1');
+                nextBtn.classList.add('w-full');
+            } else {
+                backBtn.style.display = 'flex';
+                nextBtn.classList.remove('w-full');
+                nextBtn.classList.add('flex-1');
+            }
+            
+            if (currentStep === 5) {
+                nextText.textContent = 'Complete Profile';
+                nextArrow.style.display = 'none';
+            } else {
+                nextText.textContent = 'Next';
+                nextArrow.style.display = 'inline';
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < 5) {
+                currentStep++;
+                updateFormStep();
+            } else {
+                // Complete profile
+                alert('🎉 Profile Complete!\n\nYour brutally honest profile is ready! In the real app, this would:\n• Calculate your red flag score\n• Start showing you matches\n• Send you to the discovery screen\n• Begin finding your "least worst" match');
+                showSwipeScreen();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateFormStep();
+            } else {
+                showHome();
+            }
+        }
 
         function loadProfile(index) {
             const profile = sampleProfiles[index];
@@ -847,6 +1072,8 @@
         function showProfileForm() {
             document.querySelectorAll('[id$="-screen"]').forEach(screen => screen.classList.add('hidden'));
             document.getElementById('form-screen').classList.remove('hidden');
+            currentStep = 1;
+            updateFormStep();
         }
 
         function showSwipeScreen() {
@@ -883,34 +1110,10 @@
             alert('👤 Your profile is ready!\n\nIn the real app, you could:\n• Edit your responses anytime\n• Add more photos\n• Update social media links\n• Adjust communication preferences\n• View your red flag score');
         }
 
-        // Form functions (simplified for demo)
-        function nextStep() {
-            if (currentStep < 5) {
-                currentStep++;
-                updateProgress();
-            } else {
-                showSwipeScreen();
-            }
-        }
-
-        function previousStep() {
-            if (currentStep > 1) {
-                currentStep--;
-                updateProgress();
-            } else {
-                showHome();
-            }
-        }
-
-        function updateProgress() {
-            const progress = (currentStep / 5) * 100;
-            document.getElementById('progress-bar').style.width = progress + '%';
-            document.getElementById('step-indicator').textContent = `${currentStep}/5`;
-        }
-
         // Initialize app
         document.addEventListener('DOMContentLoaded', function() {
             loadProfile(0);
+            updateFormStep();
         });
     </script>
 </body>
